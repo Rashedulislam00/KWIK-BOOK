@@ -51,8 +51,12 @@ class _MyBookingsPageState extends State<MyBookingsPage> {
 
           if (bookings.isEmpty) {
             return const Center(
-              child: Text('You have no bookings yet.'),
-            );
+              child: Text('You have no bookings yet.',
+                style: TextStyle(
+                  fontSize: 18,
+                  color: Color(0xFF10115D),
+                  fontWeight: FontWeight.bold,),
+              ));
           }
 
           return ListView.builder(

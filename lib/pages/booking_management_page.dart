@@ -46,7 +46,11 @@ class _BookingManagementPageState extends State<BookingManagementPage> {
       appBar: AppBar(title: const Text('Booking Management')),
 
       body: bookings.isEmpty
-          ? const Center(child: Text('No bookings found.'))
+          ? const Center(child: Text('No bookings found.',
+          style: TextStyle(
+            fontSize: 18,
+            color: Color(0xFF10115D),
+            fontWeight: FontWeight.bold,)))
           : ListView.builder(
         itemCount: bookings.length,
         itemBuilder: (context, index) {
