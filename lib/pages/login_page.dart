@@ -6,7 +6,7 @@ import '../database/database_helper.dart';
 import 'admin_dashboard.dart';
 import 'customer_home_page.dart';
 import 'register_page.dart';
-
+import 'package:flutter/services.dart' as services;
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
 
@@ -85,6 +85,16 @@ class _LoginPageState extends State<LoginPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('KWIK BOOK'),
+        actions: [
+          IconButton(
+            tooltip: 'Close application',
+            icon: const Icon(
+              Icons.close,
+              color: Color(0xFFFF6B6B),
+            ),
+            onPressed: () {
+              services.SystemNavigator.pop();
+            },),],
       ),
 
       body: Center(
@@ -127,9 +137,7 @@ class _LoginPageState extends State<LoginPage> {
                       }
                       return null;
                     },),
-
                   const SizedBox(height: 12),
-
                   // Password input field.
                   TextFormField(
                     controller: _password,
@@ -143,9 +151,7 @@ class _LoginPageState extends State<LoginPage> {
                       }
                       return null;
                     },),
-
                   const SizedBox(height: 20),
-
                   // Login button.
                   SizedBox(
                     width: double.infinity,
@@ -158,7 +164,6 @@ class _LoginPageState extends State<LoginPage> {
                       child: Text(
                         _loading ? 'Please wait...' : 'Login',
                       )),),
-
                   // Navigate to the registration page.
                   TextButton(
                     onPressed: () {
@@ -174,4 +179,5 @@ class _LoginPageState extends State<LoginPage> {
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
                       ),),),],),
-            ),),),),);}}
+            ),),
+        ),),);}}

@@ -45,32 +45,29 @@ class CarRentalApp extends StatelessWidget {
           style: ElevatedButton.styleFrom(
             backgroundColor: const Color(0xFF10115D), // Navy
             foregroundColor: Color(0xFFFF6B6B), // Coral
-          ),
-        ),
+          ),),
 
         scaffoldBackgroundColor: Colors.transparent,
       ),
 
       home: const SplashScreen(),
       builder: (context, child) {
-        return Container(
-          decoration: const BoxDecoration(
-            image: DecorationImage(
-              image: AssetImage('assets/images/background.jpeg'),
-              fit: BoxFit.cover,
-            ),
-          ),
-          child: child,
-        );},);}}
-
+        return Stack(
+          fit: StackFit.expand,
+          children: [
+          Image.asset(
+          'assets/images/background.jpeg',
+          fit: BoxFit.cover,
+          alignment: Alignment.center,
+        ),
+        if (child != null) child,
+      ]);},);}}
 // SPLASH SCREEN
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
-
   @override
   State<SplashScreen> createState() => _SplashScreenState();
 }
-
 class _SplashScreenState extends State<SplashScreen> {
 
   @override
@@ -85,10 +82,7 @@ class _SplashScreenState extends State<SplashScreen> {
         context,
         MaterialPageRoute(
           builder: (context) => const LoginPage(),
-        ),
-      );
-    });
-  }
+        ),);});}
 
   @override
   Widget build(BuildContext context) {
@@ -100,7 +94,6 @@ class _SplashScreenState extends State<SplashScreen> {
           children: [
 
             // Application name.
-
             const Text(
               'KWIK BOOK',
               style: TextStyle(
@@ -108,8 +101,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 fontWeight: FontWeight.bold,
                 color: Color(0xFFFF6B6B),
                 letterSpacing: 3,
-              ),
-            ),
+              ),),
             // APP logo
             const SizedBox(height: 20),
             Image.asset(
@@ -126,11 +118,11 @@ class _SplashScreenState extends State<SplashScreen> {
               style: TextStyle(
                 fontSize: 16,
                 color: Color(0xFFFF6B6B),
-              ),
-            ),
+              ),),
 
             const SizedBox(height: 30),
-
             const CircularProgressIndicator(
               color: Colors.white,
-            ),],),),);}}
+            ),],
+        ),),
+    );}}

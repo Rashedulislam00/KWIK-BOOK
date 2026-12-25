@@ -125,8 +125,8 @@ class _AdminDashboardState extends State<AdminDashboard> {
                   ScaffoldMessenger.of(dialogContext).showSnackBar(
                     SnackBar(content: Text('Could not update profile: $e')),
                   );}},
-              child: const Text('Save Changes'),),],);},);
-
+              child: const Text('Save Changes')
+              ,),],);},);
     nameController.dispose();
     emailController.dispose();
     phoneController.dispose();
@@ -138,8 +138,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
       context,
       MaterialPageRoute(builder: (_) => const LoginPage()),
           (route) => false,
-    );
-  }
+    );}
 
   @override
   Widget build(BuildContext context) {
@@ -175,29 +174,23 @@ class _AdminDashboardState extends State<AdminDashboard> {
             ),
 
             const SizedBox(height: 20),
-
             // Open vehicle management.
             ElevatedButton.icon(
               icon: const Icon(Icons.directions_car),
               label: const Text('Manage Vehicles'),
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => const VehicleManagementPage(),
+              onPressed: () {Navigator.push(context,
+                MaterialPageRoute( builder: (_) =>
+                const VehicleManagementPage(),
                   ),);},),
 
             const SizedBox(height: 12),
-
             // Open booking management.
             ElevatedButton.icon(
               icon: const Icon(Icons.book_online),
               label: const Text('Manage Bookings'),
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => const BookingManagementPage(),
+              onPressed: () {Navigator.push(
+                  context, MaterialPageRoute(builder: (_)
+              => const BookingManagementPage(),
                   ),);},),
 
             const SizedBox(height: 12),
@@ -206,10 +199,8 @@ class _AdminDashboardState extends State<AdminDashboard> {
             ElevatedButton.icon(
               icon: const Icon(Icons.bar_chart),
               label: const Text('View Reports'),
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => const ReportsPage(),
+              onPressed: () {Navigator.push(context,
+                  MaterialPageRoute(builder: (_) =>
+                  const ReportsPage(),
                   ),
                 );},),],),),);}}

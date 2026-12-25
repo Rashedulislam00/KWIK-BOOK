@@ -79,7 +79,6 @@ class _BookingManagementPageState extends State<BookingManagementPage> {
                   Text('Status: ${booking['status']}'),
 
                   const SizedBox(height: 10),
-
                   // Administrator can change the booking status.
                   DropdownButton<String>(
                     value: booking['status'],

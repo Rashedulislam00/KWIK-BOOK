@@ -36,8 +36,7 @@ class _VehicleManagementPageState
 
     setState(() {
       vehicles = result;
-    });
-  }
+    });}
 
   // Display a form for adding or editing a vehicle.
   void showVehicleForm({Map<String, dynamic>? vehicle}) {
@@ -128,8 +127,7 @@ class _VehicleManagementPageState
                         'year': year,
                         'plate': plateController.text.trim(),
                         'daily_rate': rate,
-                      },
-                    );
+                      },);
                   } else {
                     await DatabaseHelper.instance.addVehicle({
                       'make': makeController.text.trim(),
@@ -137,19 +135,15 @@ class _VehicleManagementPageState
                       'year': year,
                       'plate': plateController.text.trim(),
                       'daily_rate': rate,
-                    });
-                  }
+                    });}
 
                   if (!mounted) return;
-
                   Navigator.pop(dialogContext);
                   loadVehicles();
                 } catch (e) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(content: Text('Could not save vehicle: $e')),
-                  );
-                }
-              },
+                  );}},
               child: const Text('Save'),
             ),],);},);}
 
@@ -224,7 +218,6 @@ class _VehicleManagementPageState
         itemCount: vehicles.length,
         itemBuilder: (context, index) {
           final vehicle = vehicles[index];
-
           return Card(
             child: ListTile(
               title: Text(
@@ -240,8 +233,7 @@ class _VehicleManagementPageState
                     icon: const Icon(Icons.edit),
                     onPressed: () {
                       showVehicleForm(vehicle: vehicle);
-                    },
-                  ),
+                    },),
                   IconButton(
                     icon: const Icon(Icons.delete),
                     onPressed: () => removeVehicle(vehicle['id']),

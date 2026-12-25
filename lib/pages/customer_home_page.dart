@@ -101,8 +101,7 @@ class _CustomerHomePageState extends State<CustomerHomePage> {
                         return 'Enter a valid email';
                       }
                       return null;
-                    },
-                  ),
+                    },),
                   TextFormField(
                     controller: phoneController,
                     keyboardType: TextInputType.phone,
@@ -113,7 +112,8 @@ class _CustomerHomePageState extends State<CustomerHomePage> {
                     value == null || value.trim().isEmpty
                         ? 'Enter your phone number'
                         : null,
-                  ),],),),),
+                  ),],),
+            ),),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
@@ -180,38 +180,27 @@ class _CustomerHomePageState extends State<CustomerHomePage> {
                 context,
                 MaterialPageRoute(
                   builder: (_) => MyBookingsPage(userId: widget.userId),
-                ),
-              );},),
+                ),);},),
           IconButton(
             tooltip: 'Logout',
             icon: const Icon(Icons.logout),
-            onPressed: logout,
-          ),
-        ],),
+            onPressed: logout,),],),
       body: isLoading
           ? const Center(child: CircularProgressIndicator())
           : RefreshIndicator(
         onRefresh: loadVehicles,
-        child: vehicles.isEmpty
-            ? ListView(
-          children: const [
-            SizedBox(height: 150),
-            Center(child: Text('No vehicles available.')),
-          ],)
+        child: vehicles.isEmpty ? ListView(
+          children: const [SizedBox(height: 150),
+            Center(child: Text('No vehicles available.')),],)
             : ListView.builder(
           padding: const EdgeInsets.all(12),
           itemCount: vehicles.length,
           itemBuilder: (context, index) {
             final vehicle = vehicles[index];
-
             return VehicleCard(
               vehicle: vehicle,
-              onBook: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => BookingPage(
-                      userId: widget.userId,
-                      vehicle: vehicle,
+              onBook: () {Navigator.push(
+                  context, MaterialPageRoute(builder: (_) => BookingPage(
+                      userId: widget.userId, vehicle: vehicle,
                     ),),);},);
             },),),);}}

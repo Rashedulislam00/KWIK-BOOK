@@ -49,8 +49,7 @@ class _BookingPageState extends State<BookingPage> {
         'discount': 0,
         'vat': 0,
         'total': 0,
-      };
-    }
+      };}
 
     final days = endDate!.difference(startDate!).inDays + 1;
     final rate = (widget.vehicle['daily_rate'] as num).toDouble();
@@ -71,8 +70,7 @@ class _BookingPageState extends State<BookingPage> {
       'discount': discount,
       'vat': vat,
       'total': total,
-    };
-  }
+    };}
 
   // Save the booking in SQLite.
   Future<void> confirmBooking() async {
@@ -104,7 +102,6 @@ class _BookingPageState extends State<BookingPage> {
         vat: cost['vat']!,
         total: cost['total']!,
       );
-
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
@@ -156,8 +153,7 @@ class _BookingPageState extends State<BookingPage> {
                 endDate == null
                     ? 'Select End Date'
                     : 'End: ${endDate!.toString().split(' ')[0]}',
-              ),
-            ),
+              ),),
 
             const SizedBox(height: 20),
 
@@ -178,8 +174,7 @@ class _BookingPageState extends State<BookingPage> {
               style: const TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
-              ),
-            ),
+              ),),
 
             const SizedBox(height: 20),
 

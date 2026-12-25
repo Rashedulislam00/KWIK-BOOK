@@ -33,14 +33,9 @@ class DatabaseHelper {
       onUpgrade: (db, oldVersion, newVersion) async {
         if (oldVersion < 2) {
           await db.execute(
-              'ALTER TABLE users ADD COLUMN phone TEXT'
-          );
-        }
-      },
-    );
+              'ALTER TABLE users ADD COLUMN phone TEXT');}},);
 
-    return _database!;
-  }
+    return _database!;}
 
   // Create the three main database tables.
   Future<void> _createTables(Database db, int version) async {
@@ -141,14 +136,13 @@ class DatabaseHelper {
         'year': 2024,
         'plate': 'OM-1003',
         'daily_rate': 22.0,
+
         'active': 1,
-      },
-    ];
+      },];
 
     for (final vehicle in vehicles) {
       await db.insert('vehicles', vehicle);
-    }
-  }
+    }}
 
   // Register a new customer account.
   Future<int> registerUser(
@@ -165,8 +159,7 @@ class DatabaseHelper {
       'password': password,
       'phone': phone.trim(),
       'role': 'customer',
-    });
-  }
+    });}
 
   // Check the email and password during login.
   Future<Map<String, Object?>?> login(
@@ -182,8 +175,7 @@ class DatabaseHelper {
         email.trim().toLowerCase(),
         password,
       ],
-      limit: 1,
-    );
+      limit: 1,);
 
     if (result.isEmpty) return null;
 
@@ -203,7 +195,6 @@ class DatabaseHelper {
     if (result.isNotEmpty) {
       return result.first;
     }
-
     return null;
   }
 
@@ -225,8 +216,7 @@ class DatabaseHelper {
       },
       where: 'id = ?',
       whereArgs: [userId],
-    );
-  }
+    );}
 
   // Retrieve vehicles that have not been removed.
   Future<List<Map<String, Object?>>> getVehicles() async {
@@ -236,8 +226,7 @@ class DatabaseHelper {
       'vehicles',
       where: 'active = 1',
       orderBy: 'make, model',
-    );
-  }
+    );}
 
   // Add a new vehicle.
   Future<int> addVehicle(
@@ -259,8 +248,7 @@ class DatabaseHelper {
       vehicle,
       where: 'id = ?',
       whereArgs: [id],
-    );
-  }
+    );}
 
   // Hide a vehicle without deleting its previous booking records.
   Future<int> deleteVehicle(int id) async {
@@ -271,8 +259,7 @@ class DatabaseHelper {
       {'active': 0},
       where: 'id = ?',
       whereArgs: [id],
-    );
-  }
+    );}
 
   // Check whether another booking overlaps the requested dates.
   Future<bool> isVehicleAvailable(
@@ -331,8 +318,7 @@ class DatabaseHelper {
       if ((conflicts.first['total'] as int) > 0) {
         throw Exception(
           'This vehicle is already booked for those dates.',
-        );
-      }
+        );}
 
       return txn.insert('bookings', {
         'user_id': userId,
@@ -345,24 +331,19 @@ class DatabaseHelper {
         'vat': vat,
         'total': total,
         'status': 'Pending',
-      });
-    });
-  }
+      });});}
 
   // Retrieve bookings, including customer and vehicle information.
   Future<List<Map<String, Object?>>> getBookings({
     int? userId,
   }) async {
     final db = await database;
-
     final where = userId == null
         ? ''
         : 'WHERE b.user_id = ?';
-
     final args = userId == null
         ? <Object?>[]
         : <Object?>[userId];
-
     return db.rawQuery('''
       SELECT b.*,
              u.name AS customer_name,
@@ -375,8 +356,7 @@ class DatabaseHelper {
       JOIN vehicles v ON b.vehicle_id = v.id
       $where
       ORDER BY b.id DESC
-    ''', args);
-  }
+    ''', args);}
 
   // Update the booking status from the administrator page.
   Future<int> updateBookingStatus(
@@ -384,33 +364,27 @@ class DatabaseHelper {
       String status,
       ) async {
     final db = await database;
-
     return db.update(
       'bookings',
       {'status': status},
       where: 'id = ?',
       whereArgs: [bookingId],
-    );
-  }
+    );}
 
   // Generate booking count and revenue information.
   Future<Map<String, Object?>> getReport() async {
     final db = await database;
-
     final result = await db.rawQuery('''
       SELECT COUNT(*) AS booking_count,
              COALESCE(SUM(total), 0) AS revenue
       FROM bookings
       WHERE status != 'Cancelled'
     ''');
-
     return result.first;
   }
-
   // Convert dates into YYYY-MM-DD format.
   String _dateString(DateTime date) {
     return '${date.year.toString().padLeft(4, '0')}-'
         '${date.month.toString().padLeft(2, '0')}-'
         '${date.day.toString().padLeft(2, '0')}';
-  }
-}
+  }}
